@@ -710,7 +710,12 @@ static void canTaskTwai(void* arg) {
           }
           break;
         case 0x331:
-          if (activeCanBIsChassis()) doInjectTlsscRestore(f);
+          if (activeCanBIsChassis()) {
+            doInjectTlsscRestore(f);
+            // TLSSC 0x331 补发：记录车端在发 + 缓存补丁后载荷（只写 RAM）。
+            // 关着 TLSSC restore 也缓存，开启时不会白等一轮上电。
+            tlsNrObserve331(f);
+          }
           break;
         // Model YL/public-DBC reference: UI_driverAssistMapData road context.
         case 0x238:
@@ -764,6 +769,9 @@ static void canTaskTwai(void* arg) {
     canTaskDiagnosticsEnterStagePure(canTaskTwaiDiagnostics,
                                      CAN_TASK_STAGE_SERVICE,
                                      (uint32_t)millis());
+    // TLSSC 0x331 补发优先：放在 R79/AP/TSL9 注入之前，先拿屏障、先入队，
+    // 保证车机启动读 DAS 配置的总线上有 SELF_DRIVING 的 0x331。
+    tlsNrTick();
     refreshSummonState();
     driverWindowLabServiceTick();
     preheatRuntimeTick();
