@@ -66,3 +66,7 @@ powershell -File Compile-T2CAN-Variants.ps1 -ArduinoCli <arduino-cli.exe> -Pytho
 ## 来源与授权
 
 基于上游 [t2can-universal-unlock](https://github.com/06066060606060/t2can-universal-unlock)，保留其 LICENSE 与免责声明。本仓库仅加入上述免重启改动，供研究/教育用途。
+
+---
+
+[English](README.en.md) · [Français](README.fr.md)
