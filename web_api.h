@@ -3064,6 +3064,11 @@ static void httpFeatureStatus() {
   server.send(200, "application/json", v3FeaturePolicyJson());
 }
 
+// TLSSC 0x331 补发（no-reboot）诊断状态。Web 任务调用，顺带完成 NVS 落盘。
+static void httpTlsscReplayStatus() {
+  server.send(200, "application/json", tlsNrStatusJson());
+}
+
 static void httpProfileSelect() {
   if (vehicleProfileNvsError) {
     server.send(503, "application/json", "{\"ok\":false,\"error\":\"nvs unavailable; factory reset required\"}");
@@ -5918,6 +5923,7 @@ static void webTask(void *arg) {
     server.on("/api/lab/driver-window/stats", HTTP_GET, httpDriverWindowLabStats);
     server.on("/api/lab/driver-window/open", HTTP_POST, httpDriverWindowLabOpen);
     server.on("/api/features/status", HTTP_GET, httpFeatureStatus);
+    server.on("/api/tlssc-replay/status", HTTP_GET, httpTlsscReplayStatus);
     server.on("/api/features/door-cancel", HTTP_POST, httpFeatureDoorCancel);
     server.on("/api/features/ap-drive-profile", HTTP_POST, httpFeatureApDriveProfile);
     server.on("/api/features/banned", HTTP_POST, httpFeatureBanned);

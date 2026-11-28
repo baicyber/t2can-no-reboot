@@ -76,6 +76,9 @@
 #include "driver_monitor_capture.h"
 #include "s3xy_ble.h"
 #include "can_core.h"
+// TLSSC 0x331 补发（no-reboot）。依赖 can_core.h 的 TX 屏障/发送、
+// vehicle_profile.h 的车型门控、can_usb_logger.h 的 canUsbPassive。
+#include "tlssc_replay.h"
 #include "can_busoff_persistence.h"
 #include "vehicle_logic.h"
 #include "continuous_ap_runtime.h"
@@ -201,6 +204,7 @@ void setup() {
   nvsSchemaRead();
   (void)(featureConfigMigrateToSchema2() && featureConfigMigrateToSchema3());
   featureCfgLoad();
+  tlsNrLoad();  // TLSSC 0x331 补发：加载上次缓存的 SELF_DRIVING 载荷
   continuousApControlLoad();
   nagCfgLoad();
   summonCfgLoad();

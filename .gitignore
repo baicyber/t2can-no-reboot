@@ -1,0 +1,5 @@
+dist/*.bin
+build_variants/
+Final-Build/
+__pycache__/
+*.pyc

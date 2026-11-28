@@ -1,3 +1,7 @@
+> **This fork: `t2can-no-reboot`** — upstream v3.30.3 with **only** the TLSSC 0x331 replay (no-reboot) fix added. No other features. See [NO_REBOOT.md](NO_REBOOT.md) for what changed, diagnostics and downloads.
+>
+> ---
+
 > ⚠️ **Research / educational firmware only**
 >
 > This project interacts with a Tesla vehicle CAN bus. It is intended for controlled bench testing, code review, and research environments only.
